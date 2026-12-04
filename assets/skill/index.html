@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新中式「巨物美学」Prompt Skill v4.0 · 完整技术文档 | 朱子馨</title>
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --surface: #ffffff;
+      --ink: #172121;
+      --muted: #536464;
+      --accent: #0f6292;
+      --accent-soft: #e6f2f8;
+      --warm: #e68626;
+      --border: rgba(23, 33, 33, 0.1);
+      --code-bg: #f1f5f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 12% 8%, #edf5f3 0%, #f7f4ef 55%, #f3f6f8 100%);
+      color: var(--ink);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #172121;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { background: #172121; color: #fff; border-color: #172121; }
+    .btn-primary { background: #172121; color: #fff; border-color: #172121; }
+    .btn-primary:hover { background: #2c3e45; }
+
+    .container {
+      max-width: 1120px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.85);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background: #fff; color: var(--ink); }
+    .tab-btn.active {
+      background: #172121;
+      color: #fff;
+      border-color: #172121;
+      box-shadow: 0 8px 20px rgba(23, 33, 33, 0.14);
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 22px;
+      box-shadow: 0 18px 50px rgba(17, 36, 46, 0.07);
+      padding: 28px 34px 40px;
+    }
+    .doc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .doc-meta code {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .md-body h1 { font-size: 24px; margin: 0 0 14px; line-height: 1.3; color: #0e1c24; }
+    .md-body h2 { font-size: 18px; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: #0f3d57; }
+    .md-body h3 { font-size: 15px; margin: 20px 0 8px; color: #172121; }
+    .md-body p { margin: 10px 0; font-size: 14px; color: #24363b; }
+    .md-body ul, .md-body ol { padding-left: 22px; margin: 10px 0; font-size: 14px; color: #24363b; }
+    .md-body li { margin: 5px 0; }
+    .md-body blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--warm);
+      background: #fff9f2;
+      border-radius: 0 12px 12px 0;
+      color: #4b3621;
+      font-size: 13.5px;
+    }
+    .md-body code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #0b4f78;
+    }
+    .md-body pre {
+      position: relative;
+      background: #0f1b24;
+      color: #e6f2fa;
+      padding: 16px 18px;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.65;
+      margin: 14px 0;
+    }
+    .md-body pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .copy-chip:hover { background: rgba(255,255,255,0.22); }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 14px 0; border-radius: 12px; border: 1px solid var(--border); }
+    .md-body table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+    .md-body th { background: #f0f5f7; text-align: left; padding: 10px 12px; font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .md-body td { padding: 10px 12px; border-bottom: 1px solid rgba(23,33,33,0.06); vertical-align: top; }
+    .md-body tr:last-child td { border-bottom: none; }
+    .md-body hr { border: 0; border-top: 1px dashed var(--border); margin: 22px 0; }
+    @media (max-width: 640px) {
+      .doc-card { padding: 18px 16px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="badge">SKILL v4.0</span>
+        <span class="title">新中式「巨物美学」AIGC 风格化全套提示词 Skill 文档</span>
+      </div>
+      <div class="actions">
+        <a id="raw-link" class="btn" href="./SKILL.md" target="_blank" rel="noopener noreferrer">查看原始 Markdown</a>
+        <a class="btn btn-primary" href="../../index.html">← 返回作品集</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="tabs" class="tabs"></div>
+    <article class="doc-card">
+      <div class="doc-meta">
+        <span>当前文档：<code id="doc-file">SKILL.md</code></span>
+        <span>作者：朱子馨 · 自研可复用 Agent Prompt Skill 系统</span>
+      </div>
+      <div id="md-body" class="md-body"></div>
+    </article>
+  </main>
+
+  <script id="skill-docs-data" type="application/json">[{"label":"SKILL.md · 核心规范","content":"---\nname: guofeng-megalophobia-aesthetics\ndescription: \u003e-\n  Generate consistent, soft, poetic \"New Chinese Guofeng × Gentle Megalophobia ×\n  Soft-Focus Pastel Cinema\" (新中式国风巨物美学 / 意境美学) image and AI video\n  prompts for ANY botanical, seasonal, or poetic theme. Offers two selectable\n  atmosphere styles built on the same proven soft-focus foundation: Style 1\n  (素雅白雾柔和风 / Classic Soft White-Mist) and Style 2 (冷暖光雾微对冲 /\n  Cool-Warm Poetic Haze). Use this skill whenever the user asks to apply the\n  \"藕花深处 / 巨物美学 / 意境美学\" style, create miniature-figures-in-giant-world\n  Chinese poetic visuals, or design cohesive seasonal botanical storyboards.\n---\n\n# Guofeng Gentle Megalophobia Aesthetics (新中式巨物意境美学 · v4.0)\n\nTurn **any** botanical, seasonal, or Eastern poetic theme into **silky-soft,\ncross-shot consistent, creatively staged** cinematic image and video prompts.\n\nBoth atmosphere styles in v4.0 are built **strictly on top of the exact same\nvalidated Soft-Focus Velvety Foundation**—Style 2 NEVER replaces Style 1 and\nNEVER sacrifices the signature creamy softness, lifted shadows, or gentle\nMorandi color harmony.\n\n---\n\n## 0. Mandatory First Step: Present the 2 Selectable Atmosphere Styles\n\nWhenever a user activates this skill **without having already specified an\natmosphere style**, briefly offer both styles so they can choose (or state which\none you are using if they ask you to pick):\n\n- **风格 1｜素雅白雾柔和风（Classic Soft White-Mist）**\n  * Clean, airy neutral pale celadon-grey \u0026 milky white mist (`宣纸留白感`).\n  * Ultra-timeless, calm, and consistent across long multi-episode series (like\n    classic Winter Plum, White-Mist Magnolia, and classic Lotus).\n- **风格 2｜冷暖光雾微对冲（Cool-Warm Poetic Haze）**\n  * Keeps the **exact same Black Pro-Mist softness, lifted shadows, and pastel\n    harmony**, while adding a delicate 15%–25% cool-warm light/mist\n    counterbalance—never dyeing the whole screen one color!\n  * Follows the **3-Branch Cool-Warm Rule**:\n    1. **Cool Plants (紫藤 / 绣球 / 蓝莲)** → Clean pale celadon-grey water \u0026\n       neutral mist + gentle **warm creamy-ivory / butter-gold upper sky glow**\n       (NEVER monochrome purple fog).\n    2. **Warm Plants (桂花 / 银杏 / 芦苇 / 丹枫)** → **Cool pale slate-blue\n       distant mountains** \u0026 cool pale celadon water + localized **warm\n       champagne-cream sunlit haze** around the hero plant (NEVER yellowed sepia\n       wash).\n    3. **White / Pale-Jade Plants (铃兰 / 水仙 / 玉兰 / 白荷 / 竹)** → **Cool\n       pale celadon/aqua water \u0026 mist** + delicate **warm butter-cream, pale\n       honey-amber, or blush sunrise glow** (preserving the exact validated\n       palettes of Lily of the Valley, Narcissus, Ginkgo, and Reeds).\n\n---\n\n## 1. Immutable Optical \u0026 Aesthetic Foundation (Shared 100% by BOTH Styles)\n\nNever modify or weaken these 6 core laws in either Style 1 or Style 2:\n\n1. **Golden Soft-Focus Optical Lock (唯一柔和电影光学底座)**:\n   - Always start from: `Soft-focus poetic cinematic fantasy film still, shot\n     through a Black Pro-Mist 1/2 diffusion filter. Low contrast, lifted milky\n     shadows with zero harsh black, creamy highlight roll-off, smooth velvety\n     matte surfaces with subtle backlit translucent glow, clean minimalist\n     large-plane composition, airy dreamy atmosphere, soft diffused daylight,\n     gentle halation.`\n   - **STRICTLY BAN** macro-specimen dryness (`realistic organic botanical\n     texture`, `ultra-fine veining`, `fibrous`, `powdery crust`), gritty\n     TV-drama triggers (`Wuxia`, `vivid emerald foliage`, `8k sharp`, `--style\n     raw`, `HDR`, `gnarled bark`, `jagged rocks/cliffs`, `frothy splashes`), and\n     bloated negative parentheticals inside positive prompts.\n2. **Default Protagonist \u0026 4-Season Classical Hanfu (默认女生 · 古装随四季切换)**:\n   - Unless the user requests otherwise, protagonists are **always graceful\n     young East Asian women** in **classical Chinese Hanfu** adapted to the\n     season (see exact snippets in\n     [references/prompt-templates.md](./references/prompt-templates.md)):\n     * **春 (Spring)**: Lightweight Song-style sheer chiffon Hanfu with flowing\n       wide sleeves \u0026 drifting silk ribbons.\n     * **夏 (Summer)**: Ultra-sheer airy gossamer silk Hanfu with weightless\n       floating sleeves.\n     * **秋 (Autumn)**: Layered flowing silk Hanfu + lightweight translucent\n       gauze outer cloak \u0026 trailing silk sash.\n     * **冬 (Winter)**: Graceful Song-style silk Hanfu + flowing translucent\n       cream-white cloak with delicate soft white fur-trimmed collar or gossamer\n       veil (never bulky padded coats).\n3. **3-Layer Depth \u0026 True Megalophobia Scale (三层纵深包裹 + 20 倍奇观)**:\n   - Every scene—classic or newly invented—must have **foreground soft bokeh /\n     mist framing + midground 10x–30x giant interaction + luminous hazy\n     horizon** (never an isolated single cutout floating in empty fog, and never\n     a normal real-world scale scene like a 3m wetland boardwalk).\n4. **Material Simplification (≤ 3 Harmonious Soft Materials/Frame)**:\n   - Stick to velvety translucent petals/leaves, calm mirror-like water, creamy\n     mist, and flowing sheer silk.\n5. **Creative Subject-Native Scenes + Classic Motif Fusion**:\n   - Freely blend newly invented plant-native scenes (wisteria curtain swing,\n     lily-of-the-valley bell bridge, hydrangea bamboo ladder, narcissus golden\n     cup mirror pool, silver reed plume ladder, hollow bamboo moon-window `#14`,\n     lone arching leaf-tip `#15`) with classic Eastern scenes (petal/leaf boats,\n     sheer gauze tea pavilions, vaulted rain/snow canopies).\n6. **Close-Up Megalophobia Edge-Cropping Law (近景裁边防道具铁律)**:\n   - Whenever figures occupy 30%–55% of the frame, **crop the colossal plant\n     edge-to-edge beyond the frame borders** (no full flower stem, no toy\n     umbrella, no normal background trees) and specify delicate classical Song\n     Dynasty light makeup with soft diffused skin.\n\n---\n\n## 2. Step-by-Step Workflow\n\n1. **Confirm Atmosphere Style**: If unspecified, ask/present **Style 1 (素雅白雾\n   柔和风)** vs **Style 2 (冷暖光雾微对冲)** (or output whichever the user chose).\n2. **Map the 5 Theme Slots**: Plant morphology (prevent lotus drift) + Season \u0026\n   Female Hanfu snippet + Creative/Classic Scene from\n   [references/shot-archetypes.md](./references/shot-archetypes.md) + Style 1 or\n   Style 2 color lock from\n   [references/prompt-templates.md](./references/prompt-templates.md) +\n   3-layer depth framing.\n3. **Series Continuity \u0026 I2V Video Constraints**:\n   - In multi-shot storyboards, paste the **exact same chosen Grade Lock\n     verbatim** across every shot.\n   - Whenever generating **I2V video prompts**, ALWAYS specify explicit **clip\n     duration (`5s`)**, **`0–2s / 2–5s` micro-beats**, **single-axis camera\n     speed limit (`≤10%` travel)**, **static-megastructure lock**, and **strict\n     anti-morphing constraints** (see Section 6 of\n     [references/prompt-templates.md](./references/prompt-templates.md)).\n4. **Quality Audit**:\n   - [ ] Female protagonist + correct seasonal Hanfu?\n   - [ ] Golden Soft-Focus prefix untouched (zero harsh contrast / zero macro\n         veining / zero monochrome purple/yellow color wash)?\n   - [ ] True 10x–30x scale + 3-layer foreground/midground/horizon depth?\n   - [ ] Edge-cropped giant subject if close-up?\n\n---\n\n## Reference Library (Load On Demand)\n\n- [references/prompt-templates.md](./references/prompt-templates.md) — Exact\n  **Style 1 (White-Mist)** \u0026 **Style 2 (Cool-Warm Haze)** Grade Locks, 4-Season\n  Female Hanfu Snippets, Multi-Model Calibration, and Negative Prompts.\n- [references/shot-archetypes.md](./references/shot-archetypes.md) — 15\n  cinematic scene archetypes (including `#14` Moon-Window \u0026 `#15` Arching Leaf)\n  and close-up cropping rules.\n- [references/theme-transfer-matrix.md](./references/theme-transfer-matrix.md)\n  — Validated botanical palette pairings for both Style 1 and Style 2.\n","id":"skill","file":"SKILL.md"},{"label":"双风格提示词与多模型调优","content":"# Unified Bilingual Prompt Templates \u0026 Multi-Model Adapters (v3)\n\nBuilt from real A/B testing across **Nano Banana Pro / 2.1 High Thinking**,\n**Jimeng SD5.0 Pro**, **Doubao SD5.5**, **GPT Image**, **Midjourney**, and\n**Flux**.\n\n---\n\n## 1. Two Selectable Atmosphere Locks (Built on the EXACT Same Soft Foundation)\n\n**CRITICAL RULE (v4.0)**: BOTH Style 1 and Style 2 share the **EXACT SAME\nGolden Soft-Focus Optical Foundation** (Black Pro-Mist 1/2, low contrast,\nlifted milky shadows with zero harsh black, creamy highlight roll-off, smooth\nvelvety matte surfaces with subtle backlit translucent glow). Style 2 NEVER\noverwrites Style 1 and NEVER creates harsh contrast or monochrome color washes.\n\n### Style 1 — 素雅白雾柔和风 (Classic Soft White-Mist · 宣纸留白底雾)\n*Best for ultra-timeless, clean, neutral-mist cohesion across long series.*\n```text\nSoft-focus poetic cinematic fantasy film still, shot through a Black Pro-Mist 1/2 diffusion filter. Low contrast, lifted milky shadows with zero harsh black, creamy highlight roll-off, smooth velvety matte surfaces with subtle backlit translucent glow, clean minimalist large-plane composition, cohesive muted Morandi pastel color grading of pale misty celadon-grey, [SOFT VELVETY HERO PASTEL HUE], warm ivory white, and creamy mist, airy dreamy atmosphere, soft diffused daylight, gentle halation.\n```\n\n### Style 2 — 冷暖光雾微对冲 (Cool-Warm Poetic Haze · 留白底雾 + 局部冷暖微光)\n*Preserves the exact same creamy softness while adding subtle 15%–25% cool-warm\nlight/mist breathing contrast—NEVER monochrome same-color fog!*\n\n- **Branch 2A — Cool Plants (紫藤 / 绣球 / 蓝莲)**:\n```text\nSoft-focus poetic cinematic fantasy film still, shot through a Black Pro-Mist 1/2 diffusion filter. Low contrast, lifted milky shadows with zero harsh black, creamy highlight roll-off, smooth velvety matte surfaces with subtle backlit translucent glow, clean minimalist large-plane composition, refined cool-warm pastel color balance: clean pale misty celadon-grey water and neutral milky low mist contrasted gently by a soft warm creamy-ivory and pale butter-gold sunlit glow filtering from the upper sky, illuminating delicate [COOL HERO PASTEL PLANT], airy dreamy atmosphere, soft diffused daylight, gentle halation.\n```\n\n- **Branch 2B — Warm Plants (桂花 / 银杏 / 芦苇 / 丹枫)**:\n```text\nSoft-focus poetic cinematic fantasy film still, shot through a Black Pro-Mist 1/2 diffusion filter. Low contrast, lifted milky shadows with zero harsh black, creamy highlight roll-off, smooth velvety matte surfaces with subtle backlit translucent glow, clean minimalist large-plane composition, refined cool-warm pastel color balance: cool airy pale slate-blue distant mountains and calm misty pale celadon-blue water providing cool breathing space against a soft warm creamy-champagne sunlit haze glowing around the [WARM HERO PASTEL PLANT], airy dreamy atmosphere, soft diffused daylight, gentle halation.\n```\n\n- **Branch 2C — White / Pale-Jade Plants (铃兰 / 水仙 / 玉兰 / 白荷 / 竹)**:\n```text\nSoft-focus poetic cinematic fantasy film still, shot through a Black Pro-Mist 1/2 diffusion filter. Low contrast, lifted milky shadows with zero harsh black, creamy highlight roll-off, smooth velvety matte surfaces with subtle backlit translucent glow, clean minimalist large-plane composition, refined cool-warm pastel color balance: translucent cool pale celadon-aqua water and soft airy mist warmed gently by a delicate halo of [PALE BUTTER-CREAM / HONEY-AMBER / SOFT BLUSH] sunlit morning haze around the glowing [WHITE/PALE-JADE HERO PLANT], airy dreamy atmosphere, soft diffused daylight, gentle halation.\n```\n\n### Universal Chinese Grade Lock (Adapt Style 1 or Style 2)\n```text\n柔焦电影感实拍奇幻画面，黑柔滤镜朦胧柔光质感，低反差低对比，暗部柔和抬高无死黑，奶油般顺滑高光过渡，大块面丝绒哑光与半透明逆光微光，构图极简干净留白。全片统一莫兰迪低饱和柔和色调（[风格1：淡青灰柔雾+主色+乳白轻雾 / 风格2：冷暖微对冲柔雾，如清透淡青静水配暖奶油晨光，或冷青远山配局部暖香槟光晕]），柔和漫射自然光，梦幻轻盈治愈氛围，16:9宽银幕电影画面。\n```\n\n---\n\n## 1.5 Default Protagonist \u0026 4-Season Classical Hanfu Snippets (默认女生古装词库)\n\nAlways default to **graceful young East Asian women** (`young East Asian woman /\nwomen`) and automatically match Hanfu silhouette to the theme\u0027s season:\n\n- **春 (Spring)**: `wearing lightweight spring Song Dynasty sheer chiffon Hanfu in pale ivory and [SOFT THEME PASTEL] with flowing wide sleeves and drifting translucent silk ribbons`\n- **夏 (Summer)**: `wearing ultra-sheer airy summer gossamer silk Hanfu in warm ivory and pale celadon with weightless floating wide sleeves and delicate sheer silk ribbons`\n- **秋 (Autumn)**: `wearing layered autumn flowing silk Hanfu in warm cream-ivory paired with a lightweight translucent gauze outer cloak in [SOFT AUTUMN PASTEL] and a trailing silk sash`\n- **冬 (Winter)**: `wearing graceful winter Song Dynasty silk Hanfu in warm ivory and [SOFT WINTER PASTEL] paired with a flowing translucent sheer cream-white cloak with a delicate soft fur-trimmed collar (or gossamer silk head veil, lightweight silhouette, never bulky)`\n\n---\n\n## 2. Clean Per-Shot Assembly Formula (Keep Concise!)\n\nAvoid stacking 10+ textures or micro-details. Stick to **4 clean sentences**:\n1. **Series Grade Lock** (identical across every shot in the series).\n2. **Shot Framing \u0026 Subject-Native Architecture** (derived from the subject\u0027s\n   own physical \"bone\", large smooth planes, max 2–3 smooth materials).\n3. **Figures \u0026 Native Action** (2–4% scale for wide shots; matched archetype—\n   Wuxia martial artist, playful climber, flutist, or maiden—doing an action\n   native to this subject).\n4. **Soft Atmospheric Depth** (creamy low mist, sunlit volumetric shafts, faint\n   pale ink-wash mountains, zero dense clutter).\n\n---\n\n## 3. Multi-Model Calibration Guide (Real Test Findings)\n\n| Model / Platform | Observed Behavior | How to Prompt It for Maximum Softness \u0026 Continuity |\n| :--- | :--- | :--- |\n| **Nano Banana (Pro / 2.1)** | Very literal; **EN prompts easily turn gritty/high-contrast** if words like `ravine`, `gnarled`, `ice crystals`, `crisp` appear; in close-ups it shrinks giant overhead petals into cute \"flower umbrellas\" or reverts background blooms to normal tree size. | Use **soft diffusion keywords** + **edge-to-edge architectural cropping** (`stretching edge-to-edge completely beyond top and side frame borders, cropped off-frame, no flower stem, not an umbrella, single element 5x taller than the pavilion`). |\n| **即梦 SD5.0 Pro (Jimeng)** | **Best wide-to-close-up visual unity** when prompted in English with the v2/v3 Series Grade Lock; smoothly crops giant overhead canopies like cinema vaults. | Prefer **English v3 prompts** as primary engine for a whole video; avoid `超高清细节` and `冰晶`. |\n| **豆包 SD5.5 (Doubao)** | **Outstanding cinematic facial realism \u0026 translucent veil/robe lighting** in close-ups, but can drop background brightness into darker moody slate shadows if unanchored. | Explicitly reinforce `bright high-key pale misty background, lifted shadow fill, zero dark grey/black shadows, no dark trees` so close-ups stay seamlessly matched to bright wide shots. |\n| **SD5.0 Flash (即梦 / 豆包)** | Higher randomness; portraits lean toward glossy studio makeup \u0026 smaller photo-booth flower props. | Add `muted natural lip tone, no studio retouching, colossal structure extending far past frame edges`—or reserve Flash for quick drafts and render finals in **即梦 5.0 Pro** / **豆包 SD 5.5**. |\n| **GPT Image** | **Best natural grasp of poetic Chinese softness** (`朦胧、柔焦、宋韵、轻雾`), naturally unifies palette and softens transitions. | Keep Chinese poetic and uncluttered; add `极简干净大块面、水面平静无杂乱浪花、无过多细碎噪点`. |\n| **Midjourney (v6 / v7)** | Default can lean painterly; `--style raw` can make it too harsh/gritty. | Use `--ar 16:9 --stylize 200` (**omit `--style raw`** for soft dreamy cohesion; use `--sref` from your best Hero Shot across all other shots). |\n| **Flux** | Follows spatial scale and lighting strictly. | Explicitly specify `\"tiny figures occupying 3% of the frame\"`, `\"lifted pale shadows, zero pure black\"`, and repeat the exact color grade block in every shot. |\n\n---\n\n## 4. Production Pro-Tips for 100% Same-Film Continuity\nWhen generating a 6-shot or 13-shot video storyboard in **Jimeng / Nano Banana / Doubao / Midjourney / LibTV**:\n1. **Prefer English Prompts on Nano Banana, Jimeng 5.0 Pro \u0026 Doubao SD 5.5**: Cinematography softness terms (`Black Pro-Mist 1/2 diffusion filter`, `lifted shadows`, `creamy highlight roll-off`, `velvety matte`) map far more precisely in English training data, yielding superior visual unity.\n2. **Botanical Morphology vs. Monumental 3D Depth Rule**:\n   - On **branch clusters or mid-distance flowers**, specify exact species\n     morphology (e.g., `clusters of five-petaled plum blossoms on a snow-veiled\n     branch`).\n   - On **single 20m–50m monumental backdrop blossoms or multi-tier platforms**,\n     **DO NOT force flat `five-petaled` icons or floating stacked flowers**—they\n     render as flat 2D stickers or gravity-defying floating platforms! Always\n     give monumental blooms **sculptural 3D layered depth, organic stems/branches\n     anchoring multi-tier canopies into misty water, foreground dock/mist depth,\n     and hazy distant hills across both sides of the horizon**.\n3. **Close-Up Portrait Softness Guardrail**: For medium/close-up character shots, anchor `delicate natural classical light makeup, soft diffused skin under Black Pro-Mist halation, serene understated gaze` to avoid modern glossy influencer-retouched faces.\n4. **1+1 Reference Lock**: Generate ONE flagship wide shot (Style/Color Reference) + ONE flagship close-up portrait (Character Reference), then use both as reference anchors across the remaining shots on a single primary engine to cut randomness by 80%+.\n\n---\n\n## 5. Strict Negative Prompt Guardrails (v3)\n\n- **English**:\n  `harsh contrast, crushed black shadows, dark moody grimdark tones, jagged rocks, stone cliffs, mountain gorge, rough gnarled dark bark, chunky glacier ice, sparkling glitter noise, frothy splashing water, bright swimming-pool cyan, dense cluttered jungle leaves, sharp HDR look, flower umbrella prop, banana leaf, lotus leaf (unless lotus theme), anime, 2d illustration, cartoon, plastic 3d render, oversaturated neon, heavy bulky modern clothes, watermark, text`\n- **中文**:\n  `高对比高反差，死黑阴影，暗黑压抑色调，嶙峋岩石悬崖峡谷，粗糙黑树皮，尖锐冰块冰渣，杂乱细碎闪点，剧烈白浪水花，刺眼泳池青蓝，密密麻麻杂乱树叶，锐化HDR质感，玩具花伞道具，芭蕉叶，二次元动漫，扁平插画，塑料3D渲染，高饱和霓虹色，厚重现代服饰，文字水印`\n\n---\n\n## 6. Production-Grade I2V Video Prompt Spec (图生视频时长、节奏与严格限制规范)\n\nEvery I2V prompt MUST explicitly declare **Duration, Micro-Beat Timeline,\nSingle-Axis Camera Limit, and Strict Anti-Morphing Constraints**:\n\n- **Standard Clip Specs**:\n  - **Duration**: `5s` per shot (recommended usable cut: `3.5s–4.5s`; avoid `10s`\n    clips which cause identity/geometry drift in misty scenes).\n  - **Framerate \u0026 Ratio**: `24fps`, `16:9` widescreen.\n  - **Motion Intensity**: Low-to-Medium (`0.3–0.4` / 可灵与即梦选低中运动幅度).\n  - **Anchor Mode**: First-Frame Image-to-Video (首帧图生视频).\n- **Mandatory Prompt Structure**:\n  1. `[Duration \u0026 Camera Limit]`: `5-second single continuous shot, no cuts.\n     Ultra-slow single-axis [push-in / lateral glide / tilt-up], total camera\n     travel under 10%, smooth constant speed with zero shake or acceleration.`\n  2. `[0–2s \u0026 2–5s Micro-Beats]`: Split subtle actions cleanly across `0–2s`\n     and `2–5s` so the model never rushes or freezes.\n  3. `[Secondary Physics]`: Flowing sheer silk sleeves/ribbons, slow drifting\n     mist, expanding water ripples, rising tea steam, parallax petals/snow.\n  4. `[Strict Constraints / 严禁项]`: `Strict constraints: giant botanical\n     structures and architecture remain completely solid and static without\n     melting, breathing, or warping; maintain exact facial identity, hand\n     anatomy, and costume design from the first frame; no sudden large limb\n     movements, no turning away from camera, no morphing objects, no flickering\n     mist or lighting shifts.`\n- **Standard I2V Negative Prompt**:\n  `stiff frozen statue, sudden fast camera movement, zoom-and-pan combo, scene cut, melting or breathing giant flowers, warping petals, morphing fingers, extra limbs, distorted face, flickering fog, sudden exposure flicker, jerky frame drops`\n","id":"templates","file":"references/prompt-templates.md"},{"label":"15 镜电影构图原型库","content":"# 13-Shot Soft-Cinema Grammar Library (13 镜柔焦电影构图原型库 · v3)\n\n\u003e **Usage Rule (v3.1)**: Classic poetic scenes (boats, bridges, pavilions,\n\u003e canopies) work beautifully across **any** theme when organically fused with\n\u003e the new subject\u0027s structure and atmosphere—mix them freely with subject-native\n\u003e invented shots (like hollow bamboo moon-windows or elastic leaf-tip stances)\n\u003e according to the creator\u0027s preference.\n\nEvery shot enforces **large smooth planes, lifted shadows, calm surfaces, and\nvisible hero color continuity**.\n\n---\n\n## Act I: Gentle Entry (柔雾入画)\n\n### Archetype 01 — Calm Split-Level Waterline Opening (平静半水下分界起幅)\n- **Continuity Guardrail**: Water MUST be **calm, flat, mirror-smooth muted\n  celadon-teal** (NO crashing bubbles, NO bright swimming-pool cyan, NO jagged\n  glacier ice chunks). Include the **giant hero subject** prominently above the\n  waterline so Shot 1 immediately locks the film\u0027s signature hue.\n- **Composition**: `quiet over-under split-level waterline wide shot; below the\n  calm flat mirror waterline, serene pale muted celadon-teal water veiled in\n  soft underwater haze with a few faint silver fish; above the smooth waterline,\n  two tiny graceful figures (3% scale) in flowing pastel attire stand on a\n  colossal smooth velvety [HERO PLATFORM] beside a giant luminous [HERO FORM],\n  one gently lifting a slender branch as a few soft elements float into the pale\n  misty sky`\n- **I2V Motion**: `Slow serene vertical tilt-up from calm translucent water into\n  misty sky, gentle floating motion, softly drifting ribbons.`\n\n### Archetype 02 — Luminous Translucent Natural Tunnel (逆光柔雾巨物隧道)\n- **Composition**: `back-view medium-wide shot of two slender figures in flowing\n  sheer attire walking calmly into a smooth, cavernous natural tunnel formed by\n  overlapping colossal translucent [HERO FORMS], soft diffused backlighting\n  glowing warmly through smooth velvety surfaces, calm mist-veiled shallow water\n  reflecting soft light`\n- **I2V Motion**: `Slow floating forward dolly-in following the figures into the\n  softly glowing tunnel, gentle backlit mist breathing.`\n\n### Archetype 03 — Smooth Diagonal Ascent Over Misty Water (柔雾对角线攀行)\n- **Continuity Guardrail**: **NEVER use words like `ravine`, `canyon`, `cliff`,\n  `rock`, or `gnarled bark`**—they trigger dark gritty fantasy! Keep the\n  background open, airy **pale misty lake water**, smooth mist-softened organic\n  stem/branch, and **giant luminous hero forms** softly visible along the edges.\n- **Composition**: `high-angle diagonal wide shot over a calm, pale misty lake\n  veiled in soft fog (no rocks, no cliffs); three tiny graceful figures (3%\n  scale) in flowing robes with long trailing sheer silk ribbons walk single-file\n  upward along a smooth, softly curved colossal [STEM / BRANCH] gently flanked\n  by giant luminous [HERO FORMS], tiny faint pale-orange koi swimming deep below\n  the misty water`\n- **I2V Motion**: `Slow floating aerial drift parallel to the smooth diagonal\n  path, sheer silk ribbons billowing gently in mist.`\n\n### Archetype 04 — Serene Overhead Edge Interaction (俯拍平静水面交互)\n- **Composition**: `high-angle overhead shot looking down at two tiny figures\n  seated peacefully on the smooth curved edge of a colossal velvety [HERO\n  PLATFORM] floating over calm glassy water veiled in thin mist, gently touching\n  the surface with a slender rod to create soft concentric ripples beside giant\n  luminous [HERO FORMS]`\n- **I2V Motion**: `Gentle top-down hover with subtle slow drift, soft expanding\n  ripples across mirror-like misty water.`\n\n---\n\n## Act II: Scale Peak, Native Play \u0026 Kinetic Wonder (巨物高潮、原生玩耍与轻功动态)\n\n### Archetype 05 — Panoramic Misty Sea Dance / Kinetic Traversal (巨物之海轻舞或飞跃)\n- **Composition**: `sweeping panoramic wide shot across an endless undulating\n  sea of colossal smooth [HERO FORMS] bathed in mountain mist; tiny figures\n  dancing, gliding, or leaping gracefully across the elastic surfaces, with one\n  focal figure trailing a single vivid muted-cinnabar silk ribbon or sword\n  tassel`\n- **I2V Motion**: `Slow sweeping crane pan across the misty expanse, flowing\n  sleeves and cinnabar ribbon moving in slow motion.`\n\n### Archetype 06 — Velvety Canopy Swing / Elastic Arch Play (巨物伞盖荡秋千 / 滑行)\n- **Composition**: `low-horizon wide shot, a tiny figure swinging or sliding\n  joyfully along a colossal smooth arching [HERO CANOPY / LEAF], overlooking a\n  misty valley or lake dotted with giant luminous [HERO FORMS] and faint distant\n  ink-wash pagoda and mountain silhouettes`\n- **I2V Motion**: `Gentle slow-motion arc motion, airy mist drifting smoothly\n  across the distant misty valley.`\n\n### Archetype 07 — Cupped Giant Vessel Pastoral Rest (巨物内静谧小憩)\n- **Composition**: `soft sunlit medium-wide shot inside a colossal smooth cupped\n  [HERO VESSEL] resting on calm pale misty water directly in front of a giant\n  luminous [HERO FORM]; figures resting peacefully on a simple woven mat beside\n  a minimal seasonal tray`\n- **I2V Motion**: `Peaceful subtle breathing motion, silky water reflections.`\n\n### Archetype 08 — Monumental Hero Vista (山岳级巨物主视觉 · 招牌封面)\n- **Composition**: `monumental dreamy wide shot of colossal luminous smooth\n  [HERO FORM] rising like layered clouds or sky-piercing pillars out of thick\n  creamy ground mist, silky translucent edges glowing softly with backlit\n  subsurface scattering; tiny graceful figures (2–3% scale) perched at varied\n  elevations to dramatize monumental scale, faint layered pale ink-wash distant\n  mountains dissolving into airy misty sky`\n- **I2V Motion**: `Ultra-slow majestic push-in, creamy low mist rolling softly\n  around the base, wind-lifted garments.`\n\n### Archetype 09 — Multi-Tier Vertical Architecture \u0026 Slender Ladder (多层巨物建筑与云梯)\n- **Composition**: `soft backlit wide shot through multi-tiered colossal smooth\n  [HERO STRUCTURES] forming stacked platforms or hollow sky-chambers connected\n  by slender wooden ladders or hanging rope bridges; tiny figures (3–4% scale)\n  climbing, conversing atop upper tiers, and looking out across sunlit mist`\n- **I2V Motion**: `Slow vertical or horizontal parallax glide revealing layered\n  architectural depth and sunlit mist.`\n\n---\n\n## Act III: Intimate Life, Quiet Pause \u0026 Luminous Close (人间烟火与温柔收尾)\n\n\u003e **CLOSE-UP MEGALOPHOBIA LAW (防变「玩具花伞 / 影楼假花 / 普通古装剧」铁律)**:\n\u003e When human figures occupy 30%–55% of the frame, **NEVER show a whole flower,\n\u003e leaf, or stem** inside the frame (otherwise models shrink it into a 1-meter\n\u003e prop or normal-sized tree!). Always **crop the colossal subject edge-to-edge\n\u003e beyond the frame borders** and state explicit relative scale (`5x taller than\n\u003e the entire structure / stretching completely beyond top and side edges, no\n\u003e stem, not an umbrella`).\n\n### Archetype 10 — Sheer Gauze Pavilion / Native Dwelling (轻纱小亭或巨物居所)\n- **Composition**: `soft warm-diffused medium shot inside a minimalist sheer\n  gauze pavilion or carved hollow natural chamber; rising directly behind is a\n  colossal luminous [HERO STRUCTURE] so immense that one smooth surface towers\n  5x taller than the entire dwelling and extends past the upper frame edge (no\n  regular-sized background trees)`\n- **I2V Motion**: `Gentle slow-motion interaction, sheer gauze drifting softly.`\n\n### Archetype 11 — Colossal Smooth Natural Vessel Punting (以物为舟泛行)\n- **Composition**: `poetic serene wide shot of tiny figures gliding across a\n  calm mirror-like misty lake lined with colossal vertical [PILLARS/TRUNKS] and\n  distant ink-wash hills, sailing inside a colossal smooth curved [HERO VESSEL]\n  shaped like a delicate boat; one figure punting with a slender pole at the bow`\n- **I2V Motion**: `Serene horizontal tracking glide matching the slow boat drift.`\n\n### Archetype 12 — Soft Weather Shelter Pause (巨物避雨/避雪 · 情绪停顿)\n- **Composition**: `quiet atmospheric medium close-up beneath the sweeping\n  vaulted underside of a single colossal smooth translucent [HERO CANOPY] that\n  stretches edge-to-edge completely beyond the top, left, and right frame\n  borders like a monumental silk roof (cropped off-frame, no stem, not an\n  umbrella); a serene figure in gentle three-quarter profile gazing calmly out\n  at sparse fine [RAIN / SNOW] across a bright high-key misty background (no\n  dark shadows, no dark trees)`\n- **I2V Motion**: `Nearly locked-off gentle drift, soft fine rain/snow drifting\n  outside the colossal overhanging canopy.`\n\n### Archetype 13 — Luminous Soft Close-Up Portrait Finale (柔光近景人像收尾)\n- **Composition**: `softly lit dreamy medium close-up portrait of a graceful\n  young East Asian woman with delicate classical Song Dynasty light makeup\n  (muted natural lip tone, soft diffused skin under Pro-Mist halation, no heavy\n  modern makeup) wearing [SEASONAL HANFU \u0026 SHEER VEIL/SHAWL], softly lifting her\n  fingertips near her cheek with a serene poetic gaze; behind her stretches the\n  sweeping translucent curved edge of a monumental colossal [HERO SUBJECT]\n  extending far beyond the left and top frame borders against a bright clean\n  misty sky, creamy sunlit rim light, shallow soft-focus depth of field`\n- **I2V Motion**: `Ultra-slow intimate push-in, calm natural blink, soft breeze\n  lifting loose hair strands and sheer silk.`\n\n---\n\n## Act IV: Approved Expanded Innovative Archetypes (已验收拓展创意场景库)\n\n### Archetype 14 — Carved Hollow Natural Moon-Window (空心巨物圆窗眺望 / 吹笛)\n- **Validated From**: Hollow giant jade bamboo cylinder moon-window reference.\n- **Best For**: Hollow bamboo stalks, giant ancient tree trunks, hollowed ice\n  or lotus-root vaults, porcelain chambers.\n- **Composition**: `poetic architectural wide shot framing symmetrically from\n  inside a colossal hollow translucent [HERO CHAMBER: pale-jade bamboo cylinder\n  / giant frosted hollow trunk] with smooth organic interior walls and subtle\n  ring nodes, looking out through a large cleanly carved circular moon-window\n  into bright creamy morning mist; seated serenely on the curved bottom ledge\n  of the circular window is a graceful young East Asian woman in flowing\n  [SEASONAL HANFU] (optionally wearing a light woven bamboo hat or sheer gauze\n  drape), playing a slender jade flute or gazing calmly out at widely spaced\n  misty colossal [HERO PILLARS/FORMS] and faint layered ink-wash mountains\n  dissolving into luminous morning haze`\n- **I2V Motion**: `Ultra-slow gentle push-in through the circular window frame,\n  soft morning mist drifting across distant ink mountains, subtle fluttering\n  silk ribbon and flute tassel.`\n\n### Archetype 15 — Lone Arching Leaf / Branch-Tip Over Misty Sea (孤叶 / 孤枝悬空临风)\n- **Validated From**: Lone arching organically veined giant bamboo leaf over\n  pale misty mountain hills reference.\n- **Best For**: Bamboo leaves, ginkgo fan leaves, weeping willow/wisteria vines,\n  curved plum branches, giant reed blades.\n- **Composition**: `minimalist sweeping high-altitude wide shot looking across a\n  vast dreamy sea of pale misty [THEME HILLS/VALLEY] dissolving into creamy\n  morning fog and faint layered pale ink-wash mountain silhouettes, with softly\n  blurred giant luminous [HERO LEAVES/PETALS] gently framing a foreground corner;\n  extending gracefully from the right frame edge out over the airy mist is a\n  colossal smooth velvety luminous [HERO LEAF/BRANCH] glowing softly with warm\n  backlit subsurface translucency; one tiny graceful young East Asian woman\n  (2–3% scale) in flowing [SEASONAL HANFU] with a single delicate fluttering\n  ribbon stands effortlessly poised on the curving giant tip gazing out over the\n  misty expanse`\n- **I2V Motion**: `Slow serene lateral drift, gentle elastic breeze swaying the\n  giant arching leaf tip, sheer robes and ribbon fluttering softly in slow\n  motion.`\n","id":"archetypes","file":"references/shot-archetypes.md"},{"label":"11 种植物题材迁移矩阵","content":"# Validated Botanical Theme Transfer Matrix (已验证植物题材与双风格映射表 · v4.0)\n\nEvery botanical theme works cleanly in **BOTH** atmosphere styles while keeping\nthe exact same Black Pro-Mist softness, lifted milky shadows, velvety matte\nsurfaces, and 4-season female Hanfu wardrobe.\n\n---\n\n## Validated Benchmark Themes (实测通关标杆库)\n\n| Season \u0026 Plant | Female Hanfu | Validated Creative Scenes | Style 1 (素雅白雾柔和风) | Style 2 (冷暖光雾微对冲 · 已实测保留配色) |\n| :--- | :--- | :--- | :--- | :--- |\n| **春 · 紫藤** | 春季宋制薄纱襦裙 | 垂帘紫藤秋千、花藤小坐 | 淡青灰静水 + 柔雾浅紫藤 + 乳白晨雾 | **冷花配暖光 (2A)**：清透淡青灰静水与中性白雾 + 天空上方暖奶油/鹅黄晨光透照淡紫花瀑 |\n| **春 · 玉兰** | 春季宋制薄纱襦裙 | 玉兰花海杯状花冠栖居 | 烟青雾 + 暖玉白玉兰花海 + 前景虚化玉兰 | **素白双色微雾 (2C)**：浅玉青远山雾 + 极淡藕粉暖奶油春霞轻染玉兰花海 |\n| **春 · 铃兰** | 春季宋制薄纱襦裙 | 垂铃花灯木绳桥 | 淡青灰静水 + 奶油白铃兰花灯 + 乳白雾 | **素白双色微雾 (2C · 保留原版配色)**：左下冷淡青湖水 + 右上暖鹅黄/嫩芽淡黄绿晨光雾 |\n| **夏 · 绣球** | 夏季蝉翼轻纱夏装 | 无尽夏蓝粉花山与纤细竹梯 | 淡青灰雾水 + 蓝粉绣球云岛 + 乳白雾 | **冷花配暖光 (2A)**：清透淡青灰静水与白雾 + 上方暖奶油香槟天光映亮冷调蓝紫绣球 |\n| **夏 · 蒲公英** | 夏季蝉翼轻纱夏装 | 轻攀巨型发光绒伞御风漂浮 | 淡青灰晴空 + 发光奶白绒伞 + 奶油云海 | **素白双色微雾 (2C)**：淡青灰高空薄雾 + 绒伞逆光暖奶油日晕 |\n| **夏 · 藕花/竹林** | 夏季蝉翼轻纱夏装 | 花瓣舟、巨叶拱廊、空心竹圆窗 `#14`、孤叶临风 `#15` | 烟青/雾白底雾 + 柔和竹青/藕荷粉 | **素白/淡绿双色微雾 (2C)**：左下冷雾青静水 + 上方极淡暖黄绿晨光（如经典竹叶拱廊） |\n| **秋 · 满陇桂雨** | 秋季丝绸长衫+轻纱外披 | 巨型桂花云盖 + 桂叶扁舟接桂雨 | 淡青灰静水 + 奶油杏金桂花 + 乳白雾 | **暖花配冷山 (2B)**：清冷烟青远山与淡青蓝静水 + 仅在桂枝周围晕开一团暖奶油金光 |\n| **秋 · 银杏** | 秋季丝绸长衫+轻纱外披 | 孤叶悬空临风 `#15` + 银杏云雾海 | 淡青灰云雾 + 奶油琥珀金银杏扇叶 | **暖花配冷山 (2B · 保留原版配色)**：中近景暖香槟金雾托起银杏叶 + 远山死守冷调烟青灰 |\n| **秋 · 蒹葭芦苇** | 秋季丝绸长衫+轻纱外披 | 20倍巨型发光芦羽云梯与镜面静水 | 淡青灰镜面静水 + 奶油银白芦花云羽 | **暖花配冷天 (2B · 保留原版配色)**：水面暖香槟淡金秋雾 + 上方冷调淡青灰天空留白 |\n| **冬 · 踏雪寻梅 / 寒山茶** | 冬季长裙+白纱毛领大氅/薄纱头纱 | 静水浮梅、山岳级五瓣粉梅、巨瓣穹顶听雪、人像收尾 | 淡青灰雪雾 + 柔雾淡胭脂粉/暖玉白花瓣 | **素白/淡粉微对冲 (2C)**：清冷淡冰青雪雾底色 + 花瓣逆光暖奶油微光晕 |\n| **冬 · 凌波水仙** | 冬季长裙+白纱毛领大氅 | 金盏银台巨花 + 花心浅金镜池听雪 | 淡青灰雪雾 + 玉白六瓣与浅金花杯 | **素白双色微雾 (2C · 保留原版配色)**：外围冷调浅琉璃青雪雾 + 花心向外晕开一圈暖琥珀金微光 |\n\n---\n\n## Anti-Fatigue Color Guardrail (视频剪辑防审美疲劳铁律)\n- **Never apply monochrome same-color fog** (e.g., purple fog on purple wisteria/hydrangea, or yellow fog over the entire osmanthus lake/mountains). Always preserve neutral/cool breathing space so skin tones and ivory Hanfu stay pure across 30–60s video sequences.\n","id":"matrix","file":"references/theme-transfer-matrix.md"}]</script>
+  <script>
+    const DOCS = JSON.parse(document.getElementById('skill-docs-data').textContent);
+
+    function escHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderInline(text) {
+      let s = escHtml(text);
+      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, label, href) => {
+        if (href.includes('prompt-templates.md')) return `<a href="#templates" data-jump="templates" style="color:#0f6292;font-weight:700">${label}</a>`;
+        if (href.includes('shot-archetypes.md')) return `<a href="#archetypes" data-jump="archetypes" style="color:#0f6292;font-weight:700">${label}</a>`;
+        if (href.includes('theme-transfer-matrix.md')) return `<a href="#matrix" data-jump="matrix" style="color:#0f6292;font-weight:700">${label}</a>`;
+        return `<a href="${href}" target="_blank" rel="noopener noreferrer" style="color:#0f6292;font-weight:700">${label}</a>`;
+      });
+      return s;
+    }
+
+    function renderMarkdown(raw) {
+      // Strip YAML frontmatter if present
+      let md = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      const lines = md.replace(/\r\n/g, '\n').split('\n');
+      let out = [];
+      let inCode = false;
+      let codeBuf = [];
+      let listStack = null;
+      let tableBuf = [];
+
+      const flushList = () => {
+        if (listStack) {
+          out.push(listStack === 'ol' ? '</ol>' : '</ul>');
+          listStack = null;
+        }
+      };
+
+      const flushTable = () => {
+        if (!tableBuf.length) return;
+        const rows = tableBuf.map(r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+        if (rows.length >= 2 && rows[1].every(c => /^:?-+:?$/.test(c))) {
+          let html = '<div class="table-wrap"><table><thead><tr>' + rows[0].map(c => `<th>${renderInline(c)}</th>`).join('') + '</tr></thead><tbody>';
+          for (let i = 2; i < rows.length; i++) {
+            html += '<tr>' + rows[i].map(c => `<td>${renderInline(c)}</td>`).join('') + '</tr>';
+          }
+          html += '</tbody></table></div>';
+          out.push(html);
+        } else {
+          tableBuf.forEach(r => out.push(`<p>${renderInline(r)}</p>`));
+        }
+        tableBuf = [];
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (line.trim().startsWith('```')) {
+          flushList();
+          flushTable();
+          if (!inCode) {
+            inCode = true;
+            codeBuf = [];
+          } else {
+            inCode = false;
+            const codeText = escHtml(codeBuf.join('\n'));
+            out.push(`<pre><button class="copy-chip" type="button">复制</button><code>${codeText}</code></pre>`);
+          }
+          continue;
+        }
+        if (inCode) {
+          codeBuf.push(line);
+          continue;
+        }
+        if (line.trim().startsWith('|') && line.trim().endsWith('|')) {
+          flushList();
+          tableBuf.push(line.trim());
+          continue;
+        } else if (tableBuf.length) {
+          flushTable();
+        }
+
+        const trim = line.trim();
+        if (!trim) {
+          flushList();
+          continue;
+        }
+        if (/^---+$/.test(trim)) {
+          flushList();
+          out.push('<hr />');
+          continue;
+        }
+        const hMatch = trim.match(/^(#{1,3})\s+(.*)$/);
+        if (hMatch) {
+          flushList();
+          const lvl = hMatch[1].length;
+          out.push(`<h${lvl}>${renderInline(hMatch[2])}</h${lvl}>`);
+          continue;
+        }
+        if (trim.startsWith('> ')) {
+          flushList();
+          out.push(`<blockquote>${renderInline(trim.slice(2))}</blockquote>`);
+          continue;
+        }
+        const ulMatch = trim.match(/^[-*]\s+(.*)$/);
+        if (ulMatch) {
+          if (listStack !== 'ul') { flushList(); listStack = 'ul'; out.push('<ul>'); }
+          const itemText = ulMatch[1].replace(/^\[ \]\s*/, '☐ ').replace(/^\[x\]\s*/i, '☑ ');
+          out.push(`<li>${renderInline(itemText)}</li>`);
+          continue;
+        }
+        const olMatch = trim.match(/^\d+\.\s+(.*)$/);
+        if (olMatch) {
+          if (listStack !== 'ol') { flushList(); listStack = 'ol'; out.push('<ol>'); }
+          out.push(`<li>${renderInline(olMatch[1])}</li>`);
+          continue;
+        }
+        flushList();
+        out.push(`<p>${renderInline(trim)}</p>`);
+      }
+      flushList();
+      flushTable();
+      return out.join('\n');
+    }
+
+    const tabsEl = document.getElementById('tabs');
+    const bodyEl = document.getElementById('md-body');
+    const fileEl = document.getElementById('doc-file');
+    const rawLink = document.getElementById('raw-link');
+
+    function selectDoc(id) {
+      const doc = DOCS.find(d => d.id === id) || DOCS[0];
+      tabsEl.innerHTML = DOCS.map(d => `<button class="tab-btn ${d.id === doc.id ? 'active' : ''}" data-id="${d.id}">${d.label}</button>`).join('');
+      tabsEl.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => selectDoc(btn.dataset.id)));
+      fileEl.textContent = doc.file;
+      rawLink.href = './' + doc.file;
+      bodyEl.innerHTML = renderMarkdown(doc.content);
+      bodyEl.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', (e) => {
+        e.preventDefault();
+        selectDoc(a.dataset.jump);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
+      bodyEl.querySelectorAll('.copy-chip').forEach(btn => btn.addEventListener('click', () => {
+        const text = btn.nextElementSibling?.textContent || '';
+        navigator.clipboard?.writeText(text).then(() => {
+          btn.textContent = '已复制';
+          setTimeout(() => btn.textContent = '复制', 1500);
+        });
+      }));
+    }
+
+    selectDoc(location.hash.replace('#', '') || 'skill');
+  </script>
+</body>
+</html>
